@@ -16,7 +16,7 @@ Pages:
 
 - `index.html`: overview (problem, how it works, architecture, SDG, plan)
 - `farmer.html`: farmer app in Bangla (home alerts, photo scan, outbreak radar, next-season plan)
-- `dashboard.html`: buyer view (supply forecast and map), lender view (consented crop records) and সার ও কীটনাশকের ডিলার view (fertiliser and pesticide dealers: area demand forecast)
+- `dashboard.html`: buyer view (supply forecast and map), lender view (consented crop records) and dealer view (fertiliser and pesticide dealers: area demand forecast)
 
 Run it: open `index.html` in a browser. No build step.
 
