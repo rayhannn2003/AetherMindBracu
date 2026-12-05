@@ -14,9 +14,12 @@ results in the mockup are **sample data** typed into `script.js`. They are not r
 
 Pages:
 
-- `index.html`: overview (problem, how it works, architecture, SDG, plan)
-- `farmer.html`: farmer app in Bangla (home alerts, photo scan, outbreak radar, next-season plan)
-- `dashboard.html`: buyer view (supply forecast and map), lender view (consented crop records) and dealer view (fertiliser and pesticide dealers: area demand forecast)
+- `index.html` + `home.js`: overview. The hero plays a 7-day sample outbreak on the map, and "How it works" shows each step in the farmer app.
+- `farmer.html` + `farmer.js`: farmer app in Bangla. Home alerts, photo scan with sample results, sending a report to the radar, 7-day radar playback, next-season plan, buyer prices and a loan request with consent. On a phone it fills the screen.
+- `dashboard.html` + `dashboard.js`: buyer view (crop and time filters, sortable table, supply map, supply request form), lender view (search, crop records shared with consent) and dealer view (fertiliser and pesticide dealers: area demand forecast).
+- `script.js`: sample data, the map drawing and small helpers shared by all pages. `style.css`: all styles.
+
+Every button works on sample data inside the browser. Nothing is saved or sent anywhere.
 
 Run it: open `index.html` in a browser. No build step.
 
@@ -33,7 +36,11 @@ Run it: open `index.html` in a browser. No build step.
 ## AI use disclosure
 
 As required by rulebook section 7.2, this is every place AI was used in our Round 1 submission:
-the mockup in this repo, the pitch deck (slides) and the pitch video.
+the idea draft, the mockup in this repo, the pitch deck (slides) and the pitch video.
+
+### 0. Idea
+
+- **ChatGPT (OpenAI)**: used to brainstorm and draft our first idea document. We then narrowed and changed the idea ourselves, with review help from Claude Code.
 
 ### 1. Frontend mockup (this repo)
 

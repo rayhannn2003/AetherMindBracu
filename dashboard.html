@@ -4,128 +4,177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgRadar · Dashboard</title>
+<meta name="description" content="AgRadar dashboard mockup for buyers, lenders and dealers, with sample data.">
+<meta name="theme-color" content="#0e4a35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e4a35'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239fe0b8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%239fe0b8' stroke-width='2'/%3E%3Cpath d='M16 16l6-6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="top">
-  <div class="wrap">
-    <a class="logo" href="index.html">AgRadar</a>
-    <nav>
-      <a href="index.html">Overview</a>
-      <a href="farmer.html">Farmer app</a>
-      <a class="on" href="dashboard.html">Dashboard</a>
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="index.html"><span class="mark" data-icon="radar"></span>AgRadar</a>
+    <div class="lab">Dashboards</div>
+    <nav class="dtabs">
+      <button class="on" data-p="buyer" onclick="showPanel('buyer')"><span data-icon="cart"></span>Buyer view</button>
+      <button data-p="lender" onclick="showPanel('lender')"><span data-icon="bank"></span>Lender view</button>
+      <button data-p="dealer" onclick="showPanel('dealer')"><span data-icon="box"></span>Dealer view</button>
     </nav>
+    <div class="lab">More</div>
+    <a class="sl" href="index.html"><span data-icon="home"></span>Overview</a>
+    <a class="sl" href="farmer.html"><span data-icon="camera"></span>Farmer app</a>
+    <div class="foot2">Round 1 mockup<br>Sample data only</div>
+  </aside>
+
+  <main class="main">
+    <div class="mainhead">
+      <h1 id="pageTitle">Buyer view</h1>
+      <span class="tag grey" id="pageSub">Where healthy crop will be, and when</span>
+      <span class="sample">Static mockup · every number is sample data, not real supply or real farmers</span>
+    </div>
+
+    <div class="panel on" id="p-buyer">
+      <div class="filters">
+        <select id="fCrop" aria-label="Crop"><option value="rice">Aman rice</option><option value="potato">Potato</option></select>
+        <select aria-label="District"><option>Rangpur district (pilot)</option></select>
+        <select id="fWin" aria-label="Time window"><option value="6">Next 6 weeks</option><option value="3">Next 3 weeks</option></select>
+        <span style="color:#4a5a52;font-size:14px">Example: a mill that wants to buy 500 t</span>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lab" id="kSupplyLab">Expected harvest</div><div class="num" id="kSupply"></div><div class="note" id="kSupplyNote"></div></div>
+        <div class="kpi"><div class="lab">Farmers open to sell</div><div class="num" id="kSellers"></div><div class="note">said yes in the app</div></div>
+        <div class="kpi"><div class="lab">Healthy crop share</div><div class="num" id="kHealthy"></div><div class="note">supply from areas with crop health 70 or more</div></div>
+        <div class="kpi"><div class="lab">Active outbreaks</div><div class="num" id="kOut"></div><div class="note" id="kOutNote"></div></div>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <h3><span id="chartTitle">Expected harvest per week</span> <small>tonnes, all 8 upazilas</small></h3>
+          <div class="chart"><svg id="bars" viewBox="0 0 520 230"></svg><div class="tip" id="barTip"></div></div>
+        </div>
+        <div class="card">
+          <h3>Supply map <small>darker = more expected tonnes · click an area</small></h3>
+          <svg id="buyerMap" viewBox="0 0 300 300" style="width:100%;max-height:300px"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Where to source <small>click a row to select, click a column name to sort</small></h3>
+        <div class="regionnote"><span id="regionNote"></span><button class="btn small" id="reqBtn" onclick="openReq()">Request supply</button></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr>
+              <th class="sort" data-k="name">Upazila</th>
+              <th class="sort" data-k="start">Harvest window</th>
+              <th class="sort r" data-k="supply">Expected supply</th>
+              <th class="sort r" data-k="health">Crop health</th>
+              <th class="sort" data-k="risk">Disease risk</th>
+              <th class="sort r" data-k="sellers">Sellers</th>
+            </tr></thead>
+            <tbody id="supplyRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-lender">
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Farmers who shared records</div><div class="num">128</div><div class="note">only with their consent</div></div>
+        <div class="kpi"><div class="lab">Loan requests this season</div><div class="num">37</div><div class="note">৳ 21.4 lakh in total</div></div>
+        <div class="kpi"><div class="lab">Fields with falling health</div><div class="num" style="color:#b07400">● 9</div><div class="note">check before giving a loan</div></div>
+        <div class="kpi"><div class="lab">Fields in outbreak zones</div><div class="num" style="color:#d9482f">▲ 4</div><div class="note">may need a later repayment</div></div>
+      </div>
+
+      <div class="two">
+        <div class="card">
+          <h3>Loan requests <small>showing 5 of 37</small></h3>
+          <div class="filters" style="margin:10px 0 8px">
+            <input type="search" id="fSearch" placeholder="Search name or upazila" aria-label="Search farmers">
+            <label><input type="checkbox" id="fFalling"> Falling health only</label>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Farmer</th><th>Crop</th><th class="r">Health</th><th>Trend</th><th>Status</th></tr></thead>
+              <tbody id="farmerRows"></tbody>
+            </table>
+          </div>
+          <p style="font-size:13px;color:#4a5a52;margin-top:12px">AgRadar gives crop evidence, not a credit score. The lender makes the loan decision.</p>
+        </div>
+        <div class="card" id="farmerCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <h3 id="fName" style="margin:0"></h3>
+            <button class="btn small light" id="reviewBtn" onclick="toggleReview()">Mark as reviewed</button>
+          </div>
+          <div class="profile" id="fProfile"></div>
+          <h3 style="font-size:15px">Crop health this season <small>0-100, weekly</small></h3>
+          <div class="chart"><svg id="healthLine" viewBox="0 0 460 150"></svg><div class="tip" id="lineTip"></div></div>
+          <h3 style="font-size:15px;margin-top:12px">Crop record</h3>
+          <div class="timeline" id="fEvents"></div>
+          <div style="background:#f1f8f3;border-radius:10px;padding:10px 14px;font-size:15px"><b>Suggested repayment:</b> <span id="fPlan"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-dealer">
+      <div class="filters">
+        <select aria-label="District"><option>Rangpur district (pilot)</option></select>
+        <select id="dWin" aria-label="Time window"><option value="14">Next 14 days</option><option value="season">Next season</option></select>
+        <label><input type="checkbox" id="dNotify"> Tell me when demand changes</label>
+        <span style="color:#4a5a52;font-size:14px">Example: a fertiliser and pesticide dealer in Rangpur Sadar</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Farmers within 15 km</div><div class="num">1,240</div><div class="note">using AgRadar</div></div>
+        <div class="kpi"><div class="lab">Active outbreaks</div><div class="num" style="color:#d9482f">▲ 2</div><div class="note">rice blast, Kaunia and Pirgachha</div></div>
+        <div class="kpi"><div class="lab">Farmers likely to need treatment</div><div class="num">~670</div><div class="note">next 14 days</div></div>
+        <div class="kpi"><div class="lab">Told no spray is needed</div><div class="num">~410</div><div class="note">brown spot, bacterial blight</div></div>
+      </div>
+      <div class="card" style="margin-bottom:18px">
+        <h3>What to stock, by area <small id="dWinLabel">next 14 days</small></h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Upazila</th><th>Expected need</th><th class="r">Farmers</th><th>Why</th><th>Stock advice</th></tr></thead>
+            <tbody id="dealerRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card dark">
+        <h3>Advice stays neutral</h3>
+        <p>Treatment advice comes from the disease model and agronomists, never from dealers. Dealers cannot pay to appear in advice or to change it. They pay for the area forecast and a verified listing, so farmers can find a dealer who has the right product near them.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="reqModal">
+  <div class="modal-body" role="dialog" aria-labelledby="reqTitle">
+    <h3 id="reqTitle">Request supply</h3>
+    <p style="color:#4a5a52;font-size:15px" id="reqInfo"></p>
+    <div class="field">
+      <label for="reqT">How many tonnes?</label>
+      <input type="number" id="reqT" min="1" value="100">
+      <div class="err" id="reqErr"></div>
+    </div>
+    <div class="field">
+      <label for="reqWeek">Needed by the week of</label>
+      <select id="reqWeek"></select>
+    </div>
+    <div class="field">
+      <label for="reqNote">Note to sellers (optional)</label>
+      <textarea id="reqNote" rows="2" placeholder="Example: moisture below 14%"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn light" onclick="closeReq()">Cancel</button>
+      <button class="btn" onclick="sendReq()">Send request</button>
+    </div>
   </div>
 </div>
 
-<div class="wrap dash">
-  <span class="sample">Static mockup · every number here is sample data, not real supply or real farmers</span>
-  <div class="dtabs">
-    <button class="on" data-p="buyer" onclick="showPanel('buyer')">Buyer view</button>
-    <button data-p="lender" onclick="showPanel('lender')">Lender view</button>
-    <button data-p="dealer" onclick="showPanel('dealer')">Dealer view</button>
-  </div>
-
-  <div class="panel on" id="p-buyer">
-    <div class="filters">
-      <select><option>Aman rice</option><option>Potato</option></select>
-      <select><option>Rangpur district (pilot)</option></select>
-      <select><option>Next 6 weeks</option><option>Next 3 months</option></select>
-      <span style="color:#4a5a52;font-size:14px">Example: a rice mill wants to buy 500 t</span>
-    </div>
-
-    <div class="kpis">
-      <div class="kpi"><div class="lab">Expected harvest, 6 weeks</div><div class="num">3,420 t</div><div class="note">from 8 upazilas</div></div>
-      <div class="kpi"><div class="lab">Farmers open to sell</div><div class="num">454</div><div class="note">said yes in the app</div></div>
-      <div class="kpi"><div class="lab">Healthy crop share</div><div class="num">81%</div><div class="note">crop health 70 or more</div></div>
-      <div class="kpi"><div class="lab">Active outbreaks</div><div class="num" style="color:#d9482f">▲ 2</div><div class="note">rice blast, Kaunia and Pirgachha</div></div>
-    </div>
-
-    <div class="two">
-      <div class="card">
-        <h3>Expected rice harvest per week <small>tonnes, all 8 upazilas</small></h3>
-        <div class="chart"><svg id="bars" viewBox="0 0 520 230"></svg><div class="tip" id="barTip"></div></div>
-      </div>
-      <div class="card">
-        <h3>Supply map <small>darker = more expected tonnes</small></h3>
-        <svg id="buyerMap" viewBox="0 0 300 300" style="width:100%;max-height:300px"></svg>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Where to source <small>click a row</small></h3>
-      <div id="regionNote" style="background:#f1f8f3;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:15px"></div>
-      <table>
-        <thead><tr><th>Upazila</th><th>Harvest window</th><th class="r">Expected supply</th><th class="r">Crop health</th><th>Disease risk</th><th class="r">Sellers</th></tr></thead>
-        <tbody id="supplyRows"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="panel" id="p-lender">
-    <div class="kpis">
-      <div class="kpi"><div class="lab">Farmers who shared records</div><div class="num">128</div><div class="note">only with their consent</div></div>
-      <div class="kpi"><div class="lab">Loan requests this season</div><div class="num">37</div><div class="note">৳ 21.4 lakh in total</div></div>
-      <div class="kpi"><div class="lab">Fields with falling health</div><div class="num" style="color:#b07400">● 9</div><div class="note">check before giving a loan</div></div>
-      <div class="kpi"><div class="lab">Fields in outbreak zones</div><div class="num" style="color:#d9482f">▲ 4</div><div class="note">may need a later repayment</div></div>
-    </div>
-
-    <div class="two">
-      <div class="card">
-        <h3>Loan requests <small>click a farmer</small></h3>
-        <table>
-          <thead><tr><th>Farmer</th><th>Crop</th><th class="r">Health</th><th>Trend</th><th>Consent</th></tr></thead>
-          <tbody id="farmerRows"></tbody>
-        </table>
-        <p style="font-size:13px;color:#4a5a52;margin-top:12px">AgRadar gives crop evidence, not a credit score. The lender makes the loan decision.</p>
-      </div>
-      <div class="card">
-        <h3 id="fName"></h3>
-        <div class="profile" id="fProfile"></div>
-        <h3 style="font-size:15px">Crop health this season <small>0-100, weekly</small></h3>
-        <div class="chart"><svg id="healthLine" viewBox="0 0 460 150"></svg><div class="tip" id="lineTip"></div></div>
-        <h3 style="font-size:15px;margin-top:12px">Crop record</h3>
-        <div class="timeline" id="fEvents"></div>
-        <div style="background:#f1f8f3;border-radius:10px;padding:10px 14px;font-size:15px"><b>Suggested repayment:</b> <span id="fPlan"></span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" id="p-dealer">
-    <div class="filters">
-      <select><option>Rangpur district (pilot)</option></select>
-      <select><option>Next 14 days</option><option>Next season</option></select>
-      <span style="color:#4a5a52;font-size:14px">Example: a fertiliser and pesticide dealer in Rangpur Sadar</span>
-    </div>
-    <div class="kpis">
-      <div class="kpi"><div class="lab">Farmers within 15 km</div><div class="num">1,240</div><div class="note">using AgRadar</div></div>
-      <div class="kpi"><div class="lab">Active outbreaks</div><div class="num" style="color:#d9482f">▲ 2</div><div class="note">rice blast, Kaunia and Pirgachha</div></div>
-      <div class="kpi"><div class="lab">Farmers likely to need treatment</div><div class="num">~670</div><div class="note">next 14 days</div></div>
-      <div class="kpi"><div class="lab">Told no spray is needed</div><div class="num">~410</div><div class="note">brown spot, bacterial blight</div></div>
-    </div>
-    <div class="card" style="margin-bottom:18px">
-      <h3>What to stock, by area <small>next 14 days</small></h3>
-      <table>
-        <thead><tr><th>Upazila</th><th>Expected need</th><th class="r">Farmers</th><th>Why</th><th>Stock advice</th></tr></thead>
-        <tbody>
-          <tr><td><b>Kaunia</b></td><td>Approved blast fungicide</td><td class="r">310</td><td>Outbreak + 5 humid days</td><td><span class="tag bad">▲ Stock up</span></td></tr>
-          <tr><td><b>Pirgachha</b></td><td>Approved blast fungicide</td><td class="r">240</td><td>Outbreak spreading west</td><td><span class="tag bad">▲ Stock up</span></td></tr>
-          <tr><td><b>Rangpur Sadar</b></td><td>Approved blast fungicide</td><td class="r">120</td><td>Watch zone, near hotspot</td><td><span class="tag warn">● Keep some</span></td></tr>
-          <tr><td><b>Gangachara</b></td><td>Potash fertiliser</td><td class="r">180</td><td>Bacterial blight: no spray, potash advised</td><td><span class="tag warn">● Keep some</span></td></tr>
-          <tr><td><b>Mithapukur</b></td><td>Potato seed (next season)</td><td class="r">400</td><td>Top crop in next-season plans</td><td><span class="tag">✓ Pre-order</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="card dark">
-      <h3>Advice stays neutral</h3>
-      <p>Treatment advice comes from the disease model and agronomists, never from dealers. Dealers cannot pay to appear in advice or to change it. They pay for the area forecast and a verified listing, so farmers can find a dealer who has the right product near them.</p>
-    </div>
-  </div>
-</div>
+<div class="ptoast" id="toast"></div>
 
 <script src="script.js"></script>
+<script src="dashboard.js"></script>
 </body>
 </html>

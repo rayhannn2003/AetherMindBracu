@@ -4,33 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgRadar · Farmer app</title>
+<meta name="description" content="AgRadar farmer app mockup in Bangla: disease check from a photo, outbreak radar and next-season plan.">
+<meta name="theme-color" content="#0e4a35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e4a35'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239fe0b8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%239fe0b8' stroke-width='2'/%3E%3Cpath d='M16 16l6-6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="farmerpage">
 
 <div class="top">
   <div class="wrap">
-    <a class="logo" href="index.html">AgRadar</a>
-    <nav>
+    <a class="logo" href="index.html"><span class="mark" data-icon="radar"></span>AgRadar</a>
+    <button class="menubtn" id="menuBtn" aria-label="Menu"><span data-icon="menu"></span></button>
+    <nav id="mainNav">
       <a href="index.html">Overview</a>
       <a class="on" href="farmer.html">Farmer app</a>
-      <a href="dashboard.html">Dashboard</a>
+      <a class="cta" href="dashboard.html">Dashboard</a>
     </nav>
   </div>
 </div>
 
 <div class="wrap demo">
-  <div>
+  <div class="guidecol">
     <div class="kicker">Farmer app · Bangla</div>
     <h2>A farmer's day with AgRadar</h2>
-    <p class="sub" style="margin-bottom:18px">Tap the tabs at the bottom of the phone. Everything is in Bangla because that is how farmers will use it.</p>
+    <p class="sub" style="margin-bottom:18px">This is the app a farmer would use, so it is in Bangla. Try these four things in the phone.</p>
     <ol class="guide">
-      <li><b>হোম (Home)</b>: a warning that rice blast is spreading 6 km away, toward this farmer's field, with weather that helps it grow.</li>
-      <li><b>স্ক্যান (Scan)</b>: pick one of three sample leaves and press check. The answer gives the disease, confidence, how bad it is and what to do. Try the blight leaf: it says <b>not</b> to spray fungicide, and sends the unsure photo to an agronomist.</li>
-      <li><b>রাডার (Radar)</b>: the outbreak map built from farmer reports, with the direction it is moving.</li>
-      <li><b>পরিকল্পনা (Plan)</b>: next-season crop suggestions, selling to a buyer, and sharing the crop record to apply for a loan.</li>
+      <li><b>হোম (Home)</b>: a warning that rice blast is spreading 6 km away, toward this farmer's field. Tap the bell for all alerts.</li>
+      <li><b>স্ক্যান (Scan)</b>: pick a sample leaf and press check. You get the disease, confidence, severity and advice. Then send the report to the radar. Try sample 2: the model is unsure, so the photo goes to an agronomist, and the advice says <b>not</b> to spray.</li>
+      <li><b>রাডার (Radar)</b>: play the last 7 days to watch the outbreak spread, and tap any area for details.</li>
+      <li><b>পরিকল্পনা (Plan)</b>: next-season crop suggestions, buyer prices, and a loan request that shares the crop record only with consent.</li>
     </ol>
     <p><span class="sample">Static mockup · results and map are sample data, no AI runs yet</span></p>
   </div>
@@ -38,18 +42,20 @@
   <div class="phone">
     <div class="screen">
       <div class="status"><span>9:41</span><span>4G ▮▮▮</span></div>
-      <div class="toast" id="toast">✓ আপনার রিপোর্ট রাডারে যোগ হয়েছে · আশেপাশের ৪২ জন কৃষককে সতর্ক করা হয়েছে</div>
+      <div class="toast" id="toast"></div>
       <div class="apphead">
-        <span class="logo">AgRadar</span>
+        <a class="logo" href="index.html">AgRadar</a>
         <span class="tag">গঙ্গাচড়া, রংপুর</span>
+        <button class="bellbtn" id="bellBtn" aria-label="সতর্কবার্তা" onclick="openSheet('sheetNoti')"><span data-icon="bell"></span><span class="badge" id="bellBadge">২</span></button>
       </div>
 
       <div class="view on" id="v-home">
         <p style="font-size:15px;margin-bottom:10px">শুভ সকাল, <b>রহিম ভাই</b></p>
         <div class="alert red">
           <h3>⚠ সতর্কতা: ধানের ব্লাস্ট আসছে</h3>
-          <p>৬ কিমি পূর্বে কাউনিয়ায় গত ৩ দিনে ১২টি রিপোর্ট। রোগটি আপনার দিকে ছড়াচ্ছে।</p>
+          <p>৬ কিমি পূর্বে কাউনিয়ায় শুরু, গত ৭ দিনে <span id="homeCount">১২</span>টি রিপোর্ট। রোগটি আপনার দিকে ছড়াচ্ছে।</p>
           <p style="margin-top:6px"><b>এখন করুন:</b> জমি দেখুন, পাতায় চোখের মতো দাগ থাকলে ছবি তুলুন।</p>
+          <p style="margin-top:6px"><a onclick="showView('radar')">রাডারে দেখুন →</a></p>
         </div>
         <div class="alert">
           <h3>☁ আবহাওয়ার ঝুঁকি: বেশি</h3>
@@ -62,7 +68,7 @@
           <div class="row"><span>অবস্থা</span><span>দানা পুষ্ট হচ্ছে</span></div>
           <div class="row"><span>ফসলের স্বাস্থ্য</span><span style="color:#1e9e5a;font-weight:600">ভালো · ৮২/১০০</span></div>
         </div>
-        <button class="btn" style="width:100%" onclick="showView('scan')">📷 ছবি তুলে রোগ চেক করুন</button>
+        <button class="btn wide" onclick="showView('scan')"><span data-icon="camera"></span>ছবি তুলে রোগ চেক করুন</button>
       </div>
 
       <div class="view" id="v-scan">
@@ -76,7 +82,12 @@
           <button data-k="blight" onclick="pickLeaf('blight')"><span class="lf"></span>নমুনা ২</button>
           <button data-k="brown" onclick="pickLeaf('brown')"><span class="lf"></span>নমুনা ৩</button>
         </div>
-        <button class="btn" id="scanBtn" style="width:100%" onclick="runScan()">রোগ চেক করুন</button>
+        <button class="btn wide" id="scanBtn" onclick="runScan()">রোগ চেক করুন</button>
+        <ul class="stages" id="stages">
+          <li><i data-icon="check"></i>ছবি বিশ্লেষণ হচ্ছে</li>
+          <li><i data-icon="check"></i>রোগ শনাক্ত হচ্ছে</li>
+          <li><i data-icon="check"></i>পরামর্শ তৈরি হচ্ছে</li>
+        </ul>
         <div class="result" id="result">
           <div class="mini">
             <h3 id="rName"></h3>
@@ -87,7 +98,8 @@
             <div class="sev" id="rSevBar"></div>
             <h3 style="margin-top:6px">কী করবেন</h3>
             <ul class="advice" id="rAdvice"></ul>
-            <div style="font-size:12px;color:#4a5a52;border-top:1px solid #e2e0d6;padding-top:6px" id="rNote"></div>
+            <div class="note" id="rNote"></div>
+            <button class="btn small wide" id="sendBtn" onclick="sendReport()">রাডারে রিপোর্ট পাঠান</button>
           </div>
         </div>
       </div>
@@ -96,6 +108,11 @@
         <h3 style="font-size:16px;margin:4px 0 8px">আশেপাশের রোগের রাডার</h3>
         <div class="mapbox">
           <svg id="farmerMap" viewBox="0 0 300 300"></svg>
+          <div class="dayrow">
+            <button class="roundbtn" id="rPlay" aria-label="চালান" onclick="playRadar()"></button>
+            <input type="range" min="1" max="7" value="7" id="rDay" aria-label="দিন">
+            <b id="rDayLabel">আজ</b>
+          </div>
           <div class="legend">
             <span><i style="background:#d9482f"></i>রোগের রিপোর্ট</span>
             <span><i style="background:#0e4a35"></i>আপনার জমি</span>
@@ -103,43 +120,65 @@
             <span><i style="background:#fdecc8;border-radius:2px"></i>নজরে রাখুন</span>
           </div>
         </div>
+        <div class="hexinfo" id="hexInfo">কোনো এলাকায় চাপ দিলে বিস্তারিত দেখাবে।</div>
         <div class="mini">
           <div class="row"><span>সক্রিয় প্রাদুর্ভাব</span><b>ধানের ব্লাস্ট</b></div>
-          <div class="row"><span>রিপোর্ট (৭ দিন)</span><b>১২টি</b></div>
-          <div class="row"><span>ছড়ানোর দিক</span><b>পশ্চিমে, আপনার দিকে</b></div>
+          <div class="row"><span>মোট রিপোর্ট</span><b id="rCount">১২টি</b></div>
+          <div class="row"><span>ছড়ানোর দিক</span><b id="rDir">পশ্চিমে, আপনার দিকে</b></div>
           <div class="row"><span>যাচাই করেছেন</span><b>২ জন কৃষি কর্মকর্তা</b></div>
         </div>
       </div>
 
       <div class="view" id="v-plan">
         <h3 style="font-size:16px;margin:4px 0 8px">পরের মৌসুমে কী চাষ করবেন? (রবি)</h3>
-        <div class="crop"><div class="score g">৮৬</div><div class="info"><b>আলু</b>মাটি ও আবহাওয়া উপযোগী, রোগের ঝুঁকি কম, ক্রেতার চাহিদা বেশি</div></div>
-        <div class="crop"><div class="score m">৭১</div><div class="info"><b>ভুট্টা</b>ভালো ফলন, তবে দাম ওঠানামা করে</div></div>
-        <div class="crop"><div class="score r">৫২</div><div class="info"><b>সরিষা</b>দেরিতে বোনা হবে, ফলন কম হতে পারে</div></div>
+        <div class="crop"><div class="score g">৮৬</div><div class="info"><b>আলু</b>মাটি ও আবহাওয়া উপযোগী, রোগের ঝুঁকি কম, ক্রেতার চাহিদা বেশি<div class="bar"><i style="width:86%;background:#1e9e5a"></i></div></div></div>
+        <div class="crop"><div class="score m">৭১</div><div class="info"><b>ভুট্টা</b>ভালো ফলন, তবে দাম ওঠানামা করে<div class="bar"><i style="width:71%;background:#f0a020"></i></div></div></div>
+        <div class="crop"><div class="score r">৫২</div><div class="info"><b>সরিষা</b>দেরিতে বোনা হবে, ফলন কম হতে পারে<div class="bar"><i style="width:52%;background:#d9482f"></i></div></div></div>
         <p style="font-size:12px;color:#4a5a52">নমুনা হিসাব · মাটি, মৌসুম, আবহাওয়া, রোগের ঝুঁকি ও বাজার দর মিলিয়ে স্কোর</p>
         <div class="mini">
           <h3>ধান বিক্রি করুন</h3>
-          <p style="color:#4a5a52;margin-bottom:6px">২টি রাইস মিল আপনার এলাকা থেকে আমন ধান কিনতে চায়।</p>
-          <button class="btn small light">দাম দেখুন</button>
+          <p style="color:#4a5a52;margin-bottom:8px">২টি রাইস মিল আপনার এলাকা থেকে আমন ধান কিনতে চায়।</p>
+          <button class="btn small light" onclick="openSheet('sheetPrice')">দাম দেখুন</button>
         </div>
         <div class="mini">
           <h3>ঋণের আবেদন</h3>
           <p style="color:#4a5a52;margin-bottom:6px">আপনার ফসলের রেকর্ড আপনার অনুমতি নিয়েই ঋণদাতার সাথে শেয়ার হবে।</p>
-          <label style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input type="checkbox" checked> রেকর্ড শেয়ার করতে রাজি</label>
-          <button class="btn small">আবেদন করুন</button>
+          <label style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input type="checkbox" id="consent" checked> রেকর্ড শেয়ার করতে রাজি</label>
+          <button class="btn small" id="loanBtn" onclick="applyLoan()">আবেদন করুন</button>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheetNoti">
+        <div class="sheet-body">
+          <div class="sheet-head"><h3>সতর্কবার্তা</h3><button class="xbtn" aria-label="বন্ধ করুন" onclick="closeSheet('sheetNoti')"><span data-icon="close"></span></button></div>
+          <div id="notiList">
+            <div class="noti new"><b>ধানের ব্লাস্ট আপনার দিকে আসছে</b>কাউনিয়া ও পীরগাছায় ঝুঁকি বেশি। জমি দেখে নিন।<br><small>আজ · রাডার সতর্কতা</small></div>
+            <div class="noti new"><b>আগামী ৫ দিন আবহাওয়ার ঝুঁকি বেশি</b>আর্দ্রতা ৯০% এর বেশি থাকবে।<br><small>আজ · আবহাওয়া</small></div>
+            <div class="noti"><b>২টি রাইস মিল ধান কিনতে চায়</b>পরিকল্পনা ট্যাবে দাম দেখুন।<br><small>গতকাল · বাজার</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheetPrice">
+        <div class="sheet-body">
+          <div class="sheet-head"><h3>ক্রেতার দাম (নমুনা)</h3><button class="xbtn" aria-label="বন্ধ করুন" onclick="closeSheet('sheetPrice')"><span data-icon="close"></span></button></div>
+          <div class="noti"><b>রাইস মিল ক · ৳ ১,২৮০ / মণ</b>৫ টন পর্যন্ত নেবে, জমি থেকে নিয়ে যাবে।<br><button class="btn small" style="margin-top:8px" onclick="askBuyer(this)">আগ্রহ জানান</button></div>
+          <div class="noti"><b>রাইস মিল খ · ৳ ১,২৫০ / মণ</b>যেকোনো পরিমাণ, মিলে পৌঁছে দিতে হবে।<br><button class="btn small" style="margin-top:8px" onclick="askBuyer(this)">আগ্রহ জানান</button></div>
+          <p style="font-size:12px;color:#4a5a52;margin:8px 0 0">স্থানীয় বাজার দর আজ: ৳ ১,২০০ / মণ (নমুনা)</p>
         </div>
       </div>
 
       <div class="tabs">
-        <button class="on" data-v="home" onclick="showView('home')"><span class="ti">⌂</span>হোম</button>
-        <button data-v="scan" onclick="showView('scan')"><span class="ti">◎</span>স্ক্যান</button>
-        <button data-v="radar" onclick="showView('radar')"><span class="ti">◉</span>রাডার</button>
-        <button data-v="plan" onclick="showView('plan')"><span class="ti">☰</span>পরিকল্পনা</button>
+        <button class="on" data-v="home" onclick="showView('home')"><span class="ti" data-icon="home"></span>হোম</button>
+        <button data-v="scan" onclick="showView('scan')"><span class="ti" data-icon="camera"></span>স্ক্যান</button>
+        <button data-v="radar" onclick="showView('radar')"><span class="ti" data-icon="radar"></span>রাডার</button>
+        <button data-v="plan" onclick="showView('plan')"><span class="ti" data-icon="list"></span>পরিকল্পনা</button>
       </div>
     </div>
   </div>
 </div>
 
 <script src="script.js"></script>
+<script src="farmer.js"></script>
 </body>
 </html>

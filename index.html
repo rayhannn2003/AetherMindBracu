@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgRadar</title>
-<meta name="description" content="AgRadar: Bangla photo disease check and a live outbreak radar for rice farmers in Bangladesh.">
+<title>AgRadar · crop disease check and outbreak radar</title>
+<meta name="description" content="AgRadar checks a crop photo in Bangla and turns every check into a live outbreak radar for rice farmers in Bangladesh.">
+<meta property="og:title" content="AgRadar">
+<meta property="og:description" content="Know what is wrong with your crop today, and what is coming to your field next week.">
+<meta name="theme-color" content="#0e4a35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e4a35'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239fe0b8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%239fe0b8' stroke-width='2'/%3E%3Cpath d='M16 16l6-6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -13,15 +17,17 @@
 
 <div class="top">
   <div class="wrap">
-    <a class="logo" href="index.html">AgRadar</a>
-    <nav>
+    <a class="logo" href="index.html"><span class="mark" data-icon="radar"></span>AgRadar</a>
+    <button class="menubtn" id="menuBtn" aria-label="Menu"><span data-icon="menu"></span></button>
+    <nav id="mainNav">
       <a href="#problem">Problem</a>
       <a href="#how">How it works</a>
+      <a href="#users">Who it serves</a>
       <a href="#tech">Technology</a>
       <a href="#sdg">SDG</a>
       <a href="#plan">Plan</a>
       <a href="farmer.html">Farmer app</a>
-      <a href="dashboard.html">Dashboard</a>
+      <a class="cta" href="dashboard.html">Dashboard</a>
     </nav>
   </div>
 </div>
@@ -31,39 +37,61 @@
     <div>
       <div class="bn">ফসলের রোগ ধরুন আগে, ক্ষতি কমান অনেক</div>
       <h1>Know what is wrong with your crop today, and what is coming to your field next week.</h1>
-      <p class="lead">AgRadar checks a crop photo in Bangla, then turns every check into a live outbreak radar. Nearby farmers get warned before the disease reaches them, and buyers and lenders can finally see the crop.</p>
+      <p class="lead">AgRadar checks a crop photo in Bangla, then turns every check into a live outbreak radar. Nearby farmers get warned before the disease reaches them.</p>
       <div class="cta">
-        <a class="btn" href="farmer.html">Open farmer app</a>
-        <a class="btn light" href="dashboard.html">Buyer &amp; lender dashboard</a>
+        <a class="btn light" href="farmer.html"><span data-icon="camera"></span>Try the farmer app</a>
+        <a class="btn" href="dashboard.html" style="background:rgba(255,255,255,0.16)">Open the dashboard<span data-icon="arrow"></span></a>
       </div>
-      <span class="sample">Round 1 mockup · all numbers on the map and dashboards are sample data</span>
+      <span class="sample">Round 1 mockup · the map and dashboards show sample data</span>
     </div>
-    <div class="card" style="padding:12px">
-      <svg id="heroMap" viewBox="0 0 300 300"></svg>
+
+    <div class="radarcard">
+      <div class="rc-head"><span class="live"></span>Outbreak radar<span class="tag grey">sample</span><span class="tag day" id="dayLabel">Day 1</span></div>
+      <div class="mapwrap">
+        <svg id="heroMap" viewBox="0 0 300 300"></svg>
+        <div class="alertchip" id="alertChip"><span data-icon="bell"></span>SMS alert sent to 42 farmers</div>
+        <div class="maptip" id="heroTip"></div>
+      </div>
+      <div class="rc-note"><b id="dayCount"></b><span id="dayNote"></span></div>
+      <div class="rc-ctrl">
+        <button class="roundbtn" id="playBtn" aria-label="Play or pause"></button>
+        <input type="range" min="1" max="7" value="1" id="daySlider" aria-label="Day of the outbreak">
+      </div>
       <div class="legend">
         <span><i style="background:#d9482f"></i>disease report</span>
         <span><i style="background:#0e4a35"></i>a farmer's field</span>
-        <span><i style="background:#f9dcd5;border-radius:2px"></i>high risk area</span>
+        <span><i style="background:#fdecc8;border-radius:2px"></i>watch</span>
+        <span><i style="background:#f9dcd5;border-radius:2px"></i>high risk</span>
       </div>
     </div>
   </div>
 </div>
 
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n">~45%</div><div class="l">of employed people in Bangladesh work in agriculture</div><div class="s">BBS Labour Force Survey 2022</div></div>
+    <div class="stat"><div class="n">1,000+</div><div class="l">farm households for each government field officer</div><div class="s">BBS 2017: 15.18m farm households, 14,090 officers</div></div>
+    <div class="stat"><div class="n">15,000 ha</div><div class="l">hit in 8 districts when wheat blast arrived in 2016</div><div class="s">Islam et al., BMC Biology 2016</div></div>
+  </div>
+</section>
+
 <section id="problem">
   <div class="wrap">
-    <div class="kicker">The problem</div>
-    <h2>Farmers find out about a disease when it is already in the field.</h2>
-    <p class="sub">Almost half of Bangladesh works in farming, and most are small farmers. When a crop gets sick there is rarely an expert nearby, so the farmer guesses. Nobody tells the next village. Buyers and lenders cannot see the crop either.</p>
-    <div class="split">
+    <div class="reveal">
+      <div class="kicker">The problem</div>
+      <h2>Farmers find out about a disease when it is already in the field.</h2>
+      <p class="sub">When a crop gets sick there is rarely an expert nearby, so the farmer guesses. Nobody tells the next village. Buyers and lenders cannot see the crop either.</p>
+    </div>
+    <div class="split reveal">
       <div class="photo">
-        <img src="img/harvest.jpg" alt="A farmer carrying harvested paddy in Bangladesh">
+        <img src="img/harvest.jpg" alt="A farmer carrying harvested paddy in Bangladesh" loading="lazy">
         <div class="cap">A whole season of work can be lost in two weeks.</div>
       </div>
       <div class="grid2">
-        <div class="card"><div class="ic">1</div><h3>No expert in reach</h3><p>One field officer covers more than a thousand farm households.</p></div>
-        <div class="card"><div class="ic">2</div><h3>Guessing means over-spraying</h3><p>The wrong chemical costs money, harms soil and health, and does not stop the disease.</p></div>
-        <div class="card"><div class="ic">3</div><h3>Outbreaks spread silently</h3><p>Each sick field is a warning for its neighbours, but that warning never travels.</p></div>
-        <div class="card"><div class="ic">4</div><h3>The crop is invisible</h3><p>Buyers do not know where healthy supply is. Lenders have no crop record, so small farmers get no loan.</p></div>
+        <div class="card hov"><div class="ic red" data-icon="nouser"></div><h3>No expert in reach</h3><p>One field officer covers more than a thousand farm households.</p></div>
+        <div class="card hov"><div class="ic red" data-icon="drop"></div><h3>Guessing means over-spraying</h3><p>The wrong chemical costs money, harms soil and health, and does not stop the disease.</p></div>
+        <div class="card hov"><div class="ic red" data-icon="spread"></div><h3>Outbreaks spread silently</h3><p>Each sick field is a warning for its neighbours, but that warning never travels.</p></div>
+        <div class="card hov"><div class="ic red" data-icon="eyeoff"></div><h3>The crop is invisible</h3><p>Buyers do not know where healthy supply is. Lenders have no crop record, so small farmers get no loan.</p></div>
       </div>
     </div>
   </div>
@@ -71,31 +99,51 @@
 
 <section id="how">
   <div class="wrap">
-    <div class="kicker">How it works</div>
-    <h2>One photo helps the farmer, and warns the whole area.</h2>
-    <p class="sub">Each check is a geotagged report. Reports become a live outbreak map, and the same data serves buyers and lenders.</p>
-    <div class="grid4">
-      <div class="card step"><div class="n">01</div><h3>Take a photo</h3><p>The farmer photographs a sick leaf. It works on cheap phones and slow internet.</p></div>
-      <div class="card step"><div class="n">02</div><h3>Get a Bangla answer</h3><p>Disease name, how bad it is, and what to do. It also says when <b>not</b> to spray.</p></div>
-      <div class="card step"><div class="n">03</div><h3>Report joins the radar</h3><p>Photos the model is unsure about go to an agronomist to check. Confirmed reports form hotspots.</p></div>
-      <div class="card step"><div class="n">04</div><h3>Neighbours are warned</h3><p>Farmers near a growing hotspot get an app or SMS alert while there is still time to act.</p></div>
+    <div class="reveal">
+      <div class="kicker">How it works</div>
+      <h2>One photo helps the farmer, and warns the whole area.</h2>
+      <p class="sub">Click a step to see it in the farmer app.</p>
     </div>
+    <div class="stepper reveal">
+      <div>
+        <button class="stepbtn on" data-step="1"><span class="n">01</span><span><b>Take a photo</b><span>The farmer photographs a sick leaf. It works on cheap phones and slow internet.</span></span></button>
+        <button class="stepbtn" data-step="2"><span class="n">02</span><span><b>Get a Bangla answer</b><span>Disease name, how bad it is, and what to do. It also says when not to spray.</span></span></button>
+        <button class="stepbtn" data-step="3"><span class="n">03</span><span><b>The report joins the radar</b><span>Photos the model is unsure about go to an agronomist. Confirmed reports form hotspots.</span></span></button>
+        <button class="stepbtn" data-step="4"><span class="n">04</span><span><b>Neighbours are warned</b><span>Farmers near a growing hotspot get an app or SMS alert while there is still time to act.</span></span></button>
+      </div>
+      <div class="miniphone">
+        <img id="stepImg" src="img/step1.jpg" alt="Farmer app screen for this step">
+        <div class="smsbubble" id="stepSms"><b>AgRadar · SMS</b>সতর্কতা: ধানের ব্লাস্ট রোগ আপনার এলাকার দিকে আসছে। আজই জমি দেখুন।</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="grid4" style="margin-top:22px">
-      <div class="card dark"><h3>Farmer · free</h3><p>Disease check, outbreak alerts, weather risk, next-season crop suggestion, and a crop record they own. Optional premium later; the core stays free.</p></div>
-      <div class="card"><h3>Buyer · subscription</h3><p>Where healthy supply will be and when, outbreak risk by area, and farmers ready to sell.</p></div>
-      <div class="card"><h3>Lender · per farmer</h3><p>With the farmer's consent: crop health history, disease events and expected harvest, to plan a loan and its repayment.</p></div>
-      <div class="card"><h3>Fertiliser &amp; pesticide dealer · subscription</h3><p>Which treatments and fertiliser farmers nearby will need in the next two weeks, so the right stock is on the shelf. Dealers never pay to appear in advice.</p></div>
+<section id="users">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Who it serves</div>
+      <h2>Free for farmers. Those who use the data pay.</h2>
+      <p class="sub">The same reports serve four groups. Three of them pay, which keeps the farmer service free.</p>
     </div>
+    <div class="grid4 reveal">
+      <div class="card dark hov"><div class="ic" data-icon="user"></div><div class="price">Free</div><h3>Farmer</h3><p>Disease check, outbreak alerts, weather risk, next-season crop suggestion, and a crop record they own.</p></div>
+      <div class="card hov"><div class="ic" data-icon="cart"></div><div class="price">Subscription</div><h3>Buyer and rice mill</h3><p>Where healthy supply will be and when, outbreak risk by area, and farmers ready to sell.</p></div>
+      <div class="card hov"><div class="ic" data-icon="bank"></div><div class="price">Fee per farmer</div><h3>Lender</h3><p>With the farmer's consent: crop health history, disease events and expected harvest.</p></div>
+      <div class="card hov"><div class="ic" data-icon="box"></div><div class="price">Subscription</div><h3>Fertiliser and pesticide dealer</h3><p>What farmers nearby will need in the next two weeks. Dealers never pay to appear in advice.</p></div>
+    </div>
+    <p class="reveal" style="margin-top:16px;color:var(--ink2);font-size:15px">Later: an optional premium plan for farmers. Disease checks and alerts stay free.</p>
   </div>
 </section>
 
 <section id="tech">
   <div class="wrap">
-    <div class="kicker">System architecture</div>
-    <h2>One intelligence engine, four views.</h2>
-    <p class="sub">The value comes from combining farmer photos, location, weather and markets, not from any single screen.</p>
-    <div class="arch">
+    <div class="reveal">
+      <div class="kicker">System architecture</div>
+      <h2>One intelligence engine, four views.</h2>
+      <p class="sub">The value comes from combining farmer photos, location, weather and markets, not from any single screen.</p>
+    </div>
+    <div class="arch reveal">
       <div class="col">
         <h3>Data in</h3>
         <div class="box"><b>Farmer photos + GPS</b><span>every disease check</span></div>
@@ -120,16 +168,17 @@
         <div class="box"><b>Agronomist panel</b><span>check unsure photos</span></div>
       </div>
     </div>
-    <div class="stack">
+    <div class="stack reveal">
       <span>Next.js PWA</span><span>FastAPI (Python)</span><span>PyTorch · EfficientNet</span><span>PostgreSQL + PostGIS</span><span>DBSCAN clustering</span><span>Weather API</span><span>SMS gateway</span><span>Sentinel-2 (stretch)</span>
     </div>
+    <p class="reveal" style="margin-top:14px;color:var(--ink2);font-size:15px">Planned for the Dec 11-20 build. None of it runs in this mockup.</p>
   </div>
 </section>
 
 <section id="sdg">
   <div class="wrap">
-    <div class="kicker">UN SDG</div>
-    <div class="sdg">
+    <div class="kicker reveal">UN SDG</div>
+    <div class="sdg reveal">
       <div>
         <div class="big">2.4</div>
         <h2>Sustainable, resilient food production</h2>
@@ -149,27 +198,45 @@
 
 <section id="plan">
   <div class="wrap">
-    <div class="kicker">Launch and growth</div>
-    <h2>Start with rice in one district, then grow.</h2>
-    <div class="road" style="margin-top:20px">
-      <div class="card"><h3>Dec 11-20</h3><p>Working product: rice disease model, radar, alerts, buyer and lender dashboards.</p></div>
-      <div class="card"><h3>Pilot · Aman / Boro season</h3><p>One district with local agriculture officers, one rice mill buyer and one NGO lender.</p></div>
-      <div class="card"><h3>Year 1</h3><p>More crops (potato, vegetables, wheat), 10 districts, buyers and pesticide dealers paying for area data.</p></div>
-      <div class="card"><h3>Year 2+</h3><p>Godam and cold-storage stock tracking for price prediction, optional farmer premium, insurance partners, government and NGO contracts.</p></div>
+    <div class="reveal">
+      <div class="kicker">Launch and growth</div>
+      <h2>Start with rice in one district, then grow.</h2>
     </div>
-    <div class="band">
+    <div class="road reveal" style="margin-top:20px">
+      <div class="card hov"><h3>Dec 11-20</h3><p>Working product: rice disease model, radar, alerts, and the buyer, lender and dealer dashboards.</p></div>
+      <div class="card hov"><h3>Pilot season</h3><p>One district with local agriculture officers, one rice mill buyer and one NGO lender.</p></div>
+      <div class="card hov"><h3>Year 1</h3><p>More crops (potato, vegetables, wheat), 10 districts, buyers and pesticide dealers paying for area data.</p></div>
+      <div class="card hov"><h3>Year 2+</h3><p>Godam and cold-storage stock tracking for price prediction, optional farmer premium, insurance partners.</p></div>
+    </div>
+    <div class="band reveal">
       <h3>Every photo protects more than one field.</h3>
-      <a class="btn light" href="farmer.html">Try the farmer app</a>
+      <a class="btn light" href="farmer.html"><span data-icon="camera"></span>Try the farmer app</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    AgRadar · Aethermind 2026 · Category 2.1 Agritech · Static Round 1 mockup, no backend or AI code yet. Map shapes and numbers are sample data, not real reports. Photos: Wikimedia Commons, credits in the README.
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="index.html" style="margin-bottom:8px"><span class="mark" data-icon="radar"></span>AgRadar</a>
+      Team Farm_Play · Aethermind 2026 · Category 2.1 Agritech.<br>
+      Static Round 1 mockup with no backend or AI code yet. Map shapes and numbers are sample data, not real reports.
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="farmer.html">Farmer app</a>
+      <a href="dashboard.html">Buyer, lender and dealer dashboard</a>
+      <a href="https://github.com/rayhannn2003/AetherMindBracu">Source code on GitHub</a>
+    </div>
+    <div>
+      <h3>Credits</h3>
+      Photos: Wikimedia Commons.<br>
+      AI use and photo credits are listed in the <a href="https://github.com/rayhannn2003/AetherMindBracu#readme" style="display:inline">README</a>.
+    </div>
   </div>
 </footer>
 
 <script src="script.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
