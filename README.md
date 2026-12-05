@@ -30,15 +30,40 @@ Run it: open `index.html` in a browser. No build step.
 - Supply estimate: crop stage and health per area
 - Stretch: Sentinel-2 NDVI layer
 
-## Tools and outside resources used
+## AI use disclosure
 
-As required by rulebook section 7.2:
+As required by rulebook section 7.2, this is every place AI was used in our Round 1 submission:
+the mockup in this repo, the pitch deck (slides) and the pitch video.
 
-- **Claude Code (Anthropic)**: AI assistant used to help write the HTML, CSS and JavaScript of this mockup and to draft the pitch text.
+### 1. Frontend mockup (this repo)
+
+- **Claude Code (Anthropic, Claude models)**: AI coding assistant. It wrote most of the HTML, CSS and JavaScript of this mockup, working from our idea, design decisions and feedback.
+- **Sample data**: the numbers, farmer names, upazila figures and advice text in `script.js` and the HTML pages were drafted with Claude Code. They are made-up sample data, not real reports or real people.
+- **Bangla text** in the farmer app was drafted with Claude Code and checked by the team.
+- **This README** was drafted with Claude Code.
+- **No AI-generated images.** Every photo is a real photograph (credits below). The map and charts are drawn with plain SVG in `script.js`.
+- **No AI runs in the mockup.** The disease results shown are fixed sample results. No AI model, backend or API is called.
+
+### 2. Pitch deck (slides)
+
+- **Claude Code**: drafted the slide text and built the layout (an HTML page printed to PDF with Chromium).
+- **AI-assisted web search** (through Claude Code): used to find the statistics. Each number has its source written on the slide.
+- **Unit economics**: the figures are our own assumptions, drafted with Claude Code, and each is labelled "assumption" on the slide.
+- **No AI-generated images.** The title photo is a real photograph from Wikimedia Commons, and the product pictures are screenshots of this mockup.
+
+### 3. Pitch video
+
+- **ElevenLabs** (AI text-to-speech): the Bangla narration voice is AI-generated. The video's end card says "Voice: AI-generated (ElevenLabs)".
+- **Claude Code**: drafted the Bangla narration script, which the team approved, and wrote the scripts that build the video.
+- **No AI-generated pictures or video clips.** The visuals are animated pages made from screenshots of this mockup and real Wikimedia Commons photos, recorded frame by frame.
+- **Tried but not in the final video**: test voice samples from Microsoft neural voices (through the open-source `edge-tts` tool) and Google Gemini TTS.
+
+### Other tools and outside resources
+
 - **Google Fonts**: Sora and Hind Siliguri, loaded from fonts.googleapis.com.
-- **ElevenLabs**: AI-generated Bangla narration of the Round 1 pitch video. The video carries an "AI-generated voice" credit.
-- **Playwright and FFmpeg** (open source): used to render and assemble the pitch video from our own mockup screens.
-- No outside APIs are called by the mockup. The map and charts are drawn with plain SVG in `script.js`.
+- **Playwright, Chromium and FFmpeg** (open source): used to take screenshots, print the deck to PDF, and render and assemble the video.
+- **ImageMagick** (open source): used to resize and crop the photos.
+- No outside APIs are called by the mockup.
 
 Photos (all real photographs from Wikimedia Commons, none AI-generated; each keeps its own licence):
 
