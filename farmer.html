@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgRadar · Farmer app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">AgRadar <small>ফসল রাডার</small></a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a class="on" href="farmer.html">Farmer app</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap demo">
+  <div>
+    <div class="kicker">Farmer app · Bangla</div>
+    <h2>A farmer's day with AgRadar</h2>
+    <p class="sub" style="margin-bottom:18px">Tap the tabs at the bottom of the phone. Everything is in Bangla because that is how farmers will use it.</p>
+    <ol class="guide">
+      <li><b>হোম (Home)</b>: a warning that rice blast is spreading 6 km away, toward this farmer's field, with weather that helps it grow.</li>
+      <li><b>স্ক্যান (Scan)</b>: pick one of three sample leaves and press check. The answer gives the disease, confidence, how bad it is and what to do. Try the blight leaf: it says <b>not</b> to spray fungicide, and sends the unsure photo to an agronomist.</li>
+      <li><b>রাডার (Radar)</b>: the outbreak map built from farmer reports, with the direction it is moving.</li>
+      <li><b>পরিকল্পনা (Plan)</b>: next-season crop suggestions, selling to a buyer, and sharing the crop record to apply for a loan.</li>
+    </ol>
+    <p><span class="sample">Static mockup · results and map are sample data, no AI runs yet</span></p>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>4G ▮▮▮</span></div>
+      <div class="toast" id="toast">✓ আপনার রিপোর্ট রাডারে যোগ হয়েছে · আশেপাশের ৪২ জন কৃষককে সতর্ক করা হয়েছে</div>
+      <div class="apphead">
+        <span class="logo">AgRadar</span>
+        <span class="tag">গঙ্গাচড়া, রংপুর</span>
+      </div>
+
+      <div class="view on" id="v-home">
+        <p style="font-size:15px;margin-bottom:10px">শুভ সকাল, <b>রহিম ভাই</b></p>
+        <div class="alert red">
+          <h3>⚠ সতর্কতা: ধানের ব্লাস্ট আসছে</h3>
+          <p>৬ কিমি পূর্বে কাউনিয়ায় গত ৩ দিনে ১২টি রিপোর্ট। রোগটি আপনার দিকে ছড়াচ্ছে।</p>
+          <p style="margin-top:6px"><b>এখন করুন:</b> জমি দেখুন, পাতায় চোখের মতো দাগ থাকলে ছবি তুলুন।</p>
+        </div>
+        <div class="alert">
+          <h3>☁ আবহাওয়ার ঝুঁকি: বেশি</h3>
+          <p>আগামী ৫ দিন আর্দ্রতা ৯০% এর বেশি, রাতে কুয়াশা। এতে ব্লাস্ট দ্রুত বাড়ে।</p>
+        </div>
+        <div class="mini">
+          <h3>আমার জমি</h3>
+          <div class="row"><span>ফসল</span><span>আমন ধান (ব্রি ধান ৮৭)</span></div>
+          <div class="row"><span>জমি</span><span>৪.৫ বিঘা</span></div>
+          <div class="row"><span>অবস্থা</span><span>দানা পুষ্ট হচ্ছে</span></div>
+          <div class="row"><span>ফসলের স্বাস্থ্য</span><span style="color:#1e9e5a;font-weight:600">ভালো · ৮২/১০০</span></div>
+        </div>
+        <button class="btn" style="width:100%" onclick="showView('scan')">📷 ছবি তুলে রোগ চেক করুন</button>
+      </div>
+
+      <div class="view" id="v-scan">
+        <div class="camera" id="camera">
+          <div id="camImg" style="width:82%;height:82%"></div>
+          <div class="scanline"></div>
+          <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+        </div>
+        <div class="leafs">
+          <button data-k="blast" onclick="pickLeaf('blast')"><span class="lf"></span>নমুনা ১</button>
+          <button data-k="blight" onclick="pickLeaf('blight')"><span class="lf"></span>নমুনা ২</button>
+          <button data-k="brown" onclick="pickLeaf('brown')"><span class="lf"></span>নমুনা ৩</button>
+        </div>
+        <button class="btn" id="scanBtn" style="width:100%" onclick="runScan()">রোগ চেক করুন</button>
+        <div class="result" id="result">
+          <div class="mini">
+            <h3 id="rName"></h3>
+            <div style="font-size:12px;color:#4a5a52;margin-bottom:6px" id="rEn"></div>
+            <div class="row"><span>মডেলের আস্থা</span><b id="rConf"></b></div>
+            <div class="conf"><div id="rConfBar"></div></div>
+            <div class="row"><span>রোগের মাত্রা</span><b id="rSev"></b></div>
+            <div class="sev" id="rSevBar"></div>
+            <h3 style="margin-top:6px">কী করবেন</h3>
+            <ul class="advice" id="rAdvice"></ul>
+            <div style="font-size:12px;color:#4a5a52;border-top:1px solid #e2e0d6;padding-top:6px" id="rNote"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="v-radar">
+        <h3 style="font-size:16px;margin:4px 0 8px">আশেপাশের রোগের রাডার</h3>
+        <div class="mapbox">
+          <svg id="farmerMap" viewBox="0 0 300 300"></svg>
+          <div class="legend">
+            <span><i style="background:#d9482f"></i>রোগের রিপোর্ট</span>
+            <span><i style="background:#0e4a35"></i>আপনার জমি</span>
+            <span><i style="background:#f9dcd5;border-radius:2px"></i>ঝুঁকি বেশি</span>
+            <span><i style="background:#fdecc8;border-radius:2px"></i>নজরে রাখুন</span>
+          </div>
+        </div>
+        <div class="mini">
+          <div class="row"><span>সক্রিয় প্রাদুর্ভাব</span><b>ধানের ব্লাস্ট</b></div>
+          <div class="row"><span>রিপোর্ট (৭ দিন)</span><b>১২টি</b></div>
+          <div class="row"><span>ছড়ানোর দিক</span><b>পশ্চিমে, আপনার দিকে</b></div>
+          <div class="row"><span>যাচাই করেছেন</span><b>২ জন কৃষি কর্মকর্তা</b></div>
+        </div>
+      </div>
+
+      <div class="view" id="v-plan">
+        <h3 style="font-size:16px;margin:4px 0 8px">পরের মৌসুমে কী চাষ করবেন? (রবি)</h3>
+        <div class="crop"><div class="score g">৮৬</div><div class="info"><b>আলু</b>মাটি ও আবহাওয়া উপযোগী, রোগের ঝুঁকি কম, ক্রেতার চাহিদা বেশি</div></div>
+        <div class="crop"><div class="score m">৭১</div><div class="info"><b>ভুট্টা</b>ভালো ফলন, তবে দাম ওঠানামা করে</div></div>
+        <div class="crop"><div class="score r">৫২</div><div class="info"><b>সরিষা</b>দেরিতে বোনা হবে, ফলন কম হতে পারে</div></div>
+        <p style="font-size:12px;color:#4a5a52">নমুনা হিসাব · মাটি, মৌসুম, আবহাওয়া, রোগের ঝুঁকি ও বাজার দর মিলিয়ে স্কোর</p>
+        <div class="mini">
+          <h3>ধান বিক্রি করুন</h3>
+          <p style="color:#4a5a52;margin-bottom:6px">২টি রাইস মিল আপনার এলাকা থেকে আমন ধান কিনতে চায়।</p>
+          <button class="btn small light">দাম দেখুন</button>
+        </div>
+        <div class="mini">
+          <h3>ঋণের আবেদন</h3>
+          <p style="color:#4a5a52;margin-bottom:6px">আপনার ফসলের রেকর্ড আপনার অনুমতি নিয়েই ঋণদাতার সাথে শেয়ার হবে।</p>
+          <label style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input type="checkbox" checked> রেকর্ড শেয়ার করতে রাজি</label>
+          <button class="btn small">আবেদন করুন</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="on" data-v="home" onclick="showView('home')"><span class="ti">⌂</span>হোম</button>
+        <button data-v="scan" onclick="showView('scan')"><span class="ti">◎</span>স্ক্যান</button>
+        <button data-v="radar" onclick="showView('radar')"><span class="ti">◉</span>রাডার</button>
+        <button data-v="plan" onclick="showView('plan')"><span class="ti">☰</span>পরিকল্পনা</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgRadar · ফসল রাডার</title>
+<meta name="description" content="AgRadar: Bangla photo disease check and a live outbreak radar for rice farmers in Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">AgRadar <small>ফসল রাডার</small></a>
+    <nav>
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#tech">Technology</a>
+      <a href="#sdg">SDG</a>
+      <a href="#plan">Plan</a>
+      <a href="farmer.html">Farmer app</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="bn">ফসলের রোগ ধরুন আগে, ক্ষতি কমান অনেক</div>
+      <h1>Know what is wrong with your crop today, and what is coming to your field next week.</h1>
+      <p class="lead">AgRadar checks a crop photo in Bangla, then turns every check into a live outbreak radar. Nearby farmers get warned before the disease reaches them, and buyers and lenders can finally see the crop.</p>
+      <div class="cta">
+        <a class="btn" href="farmer.html">Open farmer app</a>
+        <a class="btn light" href="dashboard.html">Buyer &amp; lender dashboard</a>
+      </div>
+      <span class="sample">Round 1 mockup · all numbers on the map and dashboards are sample data</span>
+    </div>
+    <div class="card" style="padding:12px">
+      <svg id="heroMap" viewBox="0 0 300 300"></svg>
+      <div class="legend">
+        <span><i style="background:#d9482f"></i>disease report</span>
+        <span><i style="background:#0e4a35"></i>a farmer's field</span>
+        <span><i style="background:#f9dcd5;border-radius:2px"></i>high risk area</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">The problem</div>
+    <h2>Farmers find out about a disease when it is already in the field.</h2>
+    <p class="sub">Almost half of Bangladesh works in farming, and most are small farmers. When a crop gets sick there is rarely an expert nearby, so the farmer guesses. Nobody tells the next village. Buyers and lenders cannot see the crop either.</p>
+    <div class="grid4">
+      <div class="card"><div class="ic">1</div><h3>No expert in reach</h3><p>One field officer covers more than a thousand farm households.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Guessing means over-spraying</h3><p>The wrong chemical costs money, harms soil and health, and does not stop the disease.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Outbreaks spread silently</h3><p>Each sick field is a warning for its neighbours, but that warning never travels.</p></div>
+      <div class="card"><div class="ic">4</div><h3>The crop is invisible</h3><p>Buyers do not know where healthy supply is. Lenders have no crop record, so small farmers get no loan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>One photo helps the farmer, and warns the whole area.</h2>
+    <p class="sub">Each check is a geotagged report. Reports become a live outbreak map, and the same data serves buyers and lenders.</p>
+    <div class="grid4">
+      <div class="card step"><div class="n">01</div><h3>Take a photo</h3><p>The farmer photographs a sick leaf. It works on cheap phones and slow internet.</p></div>
+      <div class="card step"><div class="n">02</div><h3>Get a Bangla answer</h3><p>Disease name, how bad it is, and what to do. It also says when <b>not</b> to spray.</p></div>
+      <div class="card step"><div class="n">03</div><h3>Report joins the radar</h3><p>Photos the model is unsure about go to an agronomist to check. Confirmed reports form hotspots.</p></div>
+      <div class="card step"><div class="n">04</div><h3>Neighbours are warned</h3><p>Farmers near a growing hotspot get an app or SMS alert while there is still time to act.</p></div>
+    </div>
+
+    <div class="grid3" style="margin-top:22px">
+      <div class="card dark"><h3>Farmer · free</h3><p>Disease check, outbreak alerts, weather risk, next-season crop suggestion, and a crop record they own.</p></div>
+      <div class="card"><h3>Buyer · subscription</h3><p>Where healthy supply will be and when, outbreak risk by area, and farmers ready to sell.</p></div>
+      <div class="card"><h3>Lender · per farmer</h3><p>With the farmer's consent: crop health history, disease events and expected harvest, to plan a loan and its repayment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <div class="kicker">System architecture</div>
+    <h2>One intelligence engine, three views.</h2>
+    <p class="sub">The value comes from combining farmer photos, location, weather and markets, not from any single screen.</p>
+    <div class="arch">
+      <div class="col">
+        <h3>Data in</h3>
+        <div class="box"><b>Farmer photos + GPS</b><span>every disease check</span></div>
+        <div class="box"><b>Agronomist checks</b><span>labels for unsure cases</span></div>
+        <div class="box"><b>Weather data</b><span>humidity, rain, temperature</span></div>
+        <div class="box"><b>Market prices</b><span>local rice prices</span></div>
+        <div class="box stretch"><b>Satellite NDVI</b><span>stretch goal: field greenness</span></div>
+      </div>
+      <div class="col">
+        <h3>AgRadar engine</h3>
+        <div class="box engine"><b>Disease model</b><span>our own CNN fine-tuned on rice leaf images, with a confidence score</span></div>
+        <div class="box engine"><b>Outbreak radar</b><span>spatial clustering of reports, spread direction</span></div>
+        <div class="box engine"><b>Risk score</b><span>hotspot distance + weather → risk per field</span></div>
+        <div class="box engine"><b>Supply estimate</b><span>crop stage + health → expected harvest by area</span></div>
+      </div>
+      <div class="col">
+        <h3>Users</h3>
+        <div class="box"><b>Farmer app (PWA)</b><span>Bangla, works offline, SMS alerts</span></div>
+        <div class="box"><b>Buyer dashboard</b><span>supply map and forecast</span></div>
+        <div class="box"><b>Lender dashboard</b><span>consented crop records</span></div>
+        <div class="box"><b>Agronomist panel</b><span>check unsure photos</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <span>Next.js PWA</span><span>FastAPI (Python)</span><span>PyTorch · EfficientNet</span><span>PostgreSQL + PostGIS</span><span>DBSCAN clustering</span><span>Weather API</span><span>SMS gateway</span><span>Sentinel-2 (stretch)</span>
+    </div>
+  </div>
+</section>
+
+<section id="sdg">
+  <div class="wrap">
+    <div class="kicker">UN SDG</div>
+    <div class="sdg">
+      <div>
+        <div class="big">2.4</div>
+        <h2>Sustainable, resilient food production</h2>
+        <p class="sub">Early warning and the right advice cut crop loss and needless spraying. Secondary target <b>2.3</b>: better income for small farmers through direct buyers and access to loans.</p>
+      </div>
+      <div class="card">
+        <h3>What we will measure</h3>
+        <div class="ind"><span>Crop loss in alerted fields vs. nearby fields that were not alerted</span><b>% yield saved</b></div>
+        <div class="ind"><span>Pesticide sprays per season by AgRadar farmers</span><b>sprays / season</b></div>
+        <div class="ind"><span>Farmers warned before a hotspot reached them</span><b>farmers / outbreak</b></div>
+        <div class="ind"><span>Price received when selling to a direct buyer</span><b>৳ / maund</b></div>
+        <div class="ind"><span>Loans unlocked with a shared crop record</span><b>loans / season</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="kicker">Launch and growth</div>
+    <h2>Start with rice in one district, then grow.</h2>
+    <div class="road" style="margin-top:20px">
+      <div class="card"><h3>Dec 11-20</h3><p>Working product: rice disease model, radar, alerts, buyer and lender dashboards.</p></div>
+      <div class="card"><h3>Pilot · Aman / Boro season</h3><p>One district with local agriculture officers, one rice mill buyer and one NGO lender.</p></div>
+      <div class="card"><h3>Year 1</h3><p>More crops (potato, vegetables, wheat), 10 districts, more buyers paying for supply data.</p></div>
+      <div class="card"><h3>Year 2+</h3><p>Nationwide radar, insurance partners, data contracts with government and NGOs.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    AgRadar · Aethermind 2026 · Category 2.1 Agritech · Static Round 1 mockup, no backend or AI code yet. Map shapes and numbers are sample data, not real reports.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

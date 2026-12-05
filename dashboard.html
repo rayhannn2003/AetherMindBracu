@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgRadar · Buyer and lender dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">AgRadar <small>ফসল রাডার</small></a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="farmer.html">Farmer app</a>
+      <a class="on" href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap dash">
+  <span class="sample">Static mockup · every number here is sample data, not real supply or real farmers</span>
+  <div class="dtabs">
+    <button class="on" data-p="buyer" onclick="showPanel('buyer')">Buyer view</button>
+    <button data-p="lender" onclick="showPanel('lender')">Lender view</button>
+  </div>
+
+  <div class="panel on" id="p-buyer">
+    <div class="filters">
+      <select><option>Aman rice</option><option>Potato</option></select>
+      <select><option>Rangpur district (pilot)</option></select>
+      <select><option>Next 6 weeks</option><option>Next 3 months</option></select>
+      <span style="color:#4a5a52;font-size:14px">Example: a rice mill wants to buy 500 t</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Expected harvest, 6 weeks</div><div class="num">3,420 t</div><div class="note">from 8 upazilas</div></div>
+      <div class="kpi"><div class="lab">Farmers open to sell</div><div class="num">454</div><div class="note">said yes in the app</div></div>
+      <div class="kpi"><div class="lab">Healthy crop share</div><div class="num">81%</div><div class="note">crop health 70 or more</div></div>
+      <div class="kpi"><div class="lab">Active outbreaks</div><div class="num" style="color:#d9482f">▲ 2</div><div class="note">rice blast, Kaunia and Pirgachha</div></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>Expected rice harvest per week <small>tonnes, all 8 upazilas</small></h3>
+        <div class="chart"><svg id="bars" viewBox="0 0 520 230"></svg><div class="tip" id="barTip"></div></div>
+      </div>
+      <div class="card">
+        <h3>Supply map <small>darker = more expected tonnes</small></h3>
+        <svg id="buyerMap" viewBox="0 0 300 300" style="width:100%;max-height:300px"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Where to source <small>click a row</small></h3>
+      <div id="regionNote" style="background:#f1f8f3;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:15px"></div>
+      <table>
+        <thead><tr><th>Upazila</th><th>Harvest window</th><th class="r">Expected supply</th><th class="r">Crop health</th><th>Disease risk</th><th class="r">Sellers</th></tr></thead>
+        <tbody id="supplyRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="p-lender">
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Farmers who shared records</div><div class="num">128</div><div class="note">only with their consent</div></div>
+      <div class="kpi"><div class="lab">Loan requests this season</div><div class="num">37</div><div class="note">৳ 21.4 lakh in total</div></div>
+      <div class="kpi"><div class="lab">Fields with falling health</div><div class="num" style="color:#b07400">● 9</div><div class="note">check before giving a loan</div></div>
+      <div class="kpi"><div class="lab">Fields in outbreak zones</div><div class="num" style="color:#d9482f">▲ 4</div><div class="note">may need a later repayment</div></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>Loan requests <small>click a farmer</small></h3>
+        <table>
+          <thead><tr><th>Farmer</th><th>Crop</th><th class="r">Health</th><th>Trend</th><th>Consent</th></tr></thead>
+          <tbody id="farmerRows"></tbody>
+        </table>
+        <p style="font-size:13px;color:#4a5a52;margin-top:12px">AgRadar gives crop evidence, not a credit score. The lender makes the loan decision.</p>
+      </div>
+      <div class="card">
+        <h3 id="fName"></h3>
+        <div class="profile" id="fProfile"></div>
+        <h3 style="font-size:15px">Crop health this season <small>0-100, weekly</small></h3>
+        <div class="chart"><svg id="healthLine" viewBox="0 0 460 150"></svg><div class="tip" id="lineTip"></div></div>
+        <h3 style="font-size:15px;margin-top:12px">Crop record</h3>
+        <div class="timeline" id="fEvents"></div>
+        <div style="background:#f1f8f3;border-radius:10px;padding:10px 14px;font-size:15px"><b>Suggested repayment:</b> <span id="fPlan"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
