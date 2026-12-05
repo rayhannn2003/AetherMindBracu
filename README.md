@@ -16,7 +16,7 @@ Pages:
 
 - `index.html`: overview (problem, how it works, architecture, SDG, plan)
 - `farmer.html`: farmer app in Bangla (home alerts, photo scan, outbreak radar, next-season plan)
-- `dashboard.html`: buyer view (supply forecast and map), lender view (consented crop records) and input dealer view (area demand forecast)
+- `dashboard.html`: buyer view (supply forecast and map), lender view (consented crop records) and সার ও কীটনাশকের ডিলার view (fertiliser and pesticide dealers: area demand forecast)
 
 Run it: open `index.html` in a browser. No build step.
 
@@ -36,6 +36,8 @@ As required by rulebook section 7.2:
 
 - **Claude Code (Anthropic)**: AI assistant used to help write the HTML, CSS and JavaScript of this mockup and to draft the pitch text.
 - **Google Fonts**: Sora and Hind Siliguri, loaded from fonts.googleapis.com.
+- **Microsoft neural voice (bn-BD, Pradeep) through the open-source `edge-tts` tool**: AI-generated Bangla narration of the Round 1 pitch video. The video carries an "AI-generated voice" credit.
+- **Playwright and FFmpeg** (open source): used to render and assemble the pitch video from our own mockup screens.
 - No outside APIs are called by the mockup. The map and charts are drawn with plain SVG in `script.js`.
 
 Photos (all real photographs from Wikimedia Commons, none AI-generated; each keeps its own licence):
