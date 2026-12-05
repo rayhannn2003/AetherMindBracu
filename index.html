@@ -54,11 +54,17 @@
     <div class="kicker">The problem</div>
     <h2>Farmers find out about a disease when it is already in the field.</h2>
     <p class="sub">Almost half of Bangladesh works in farming, and most are small farmers. When a crop gets sick there is rarely an expert nearby, so the farmer guesses. Nobody tells the next village. Buyers and lenders cannot see the crop either.</p>
-    <div class="grid4">
-      <div class="card"><div class="ic">1</div><h3>No expert in reach</h3><p>One field officer covers more than a thousand farm households.</p></div>
-      <div class="card"><div class="ic">2</div><h3>Guessing means over-spraying</h3><p>The wrong chemical costs money, harms soil and health, and does not stop the disease.</p></div>
-      <div class="card"><div class="ic">3</div><h3>Outbreaks spread silently</h3><p>Each sick field is a warning for its neighbours, but that warning never travels.</p></div>
-      <div class="card"><div class="ic">4</div><h3>The crop is invisible</h3><p>Buyers do not know where healthy supply is. Lenders have no crop record, so small farmers get no loan.</p></div>
+    <div class="split">
+      <div class="photo">
+        <img src="img/harvest.jpg" alt="A farmer carrying harvested paddy in Bangladesh">
+        <div class="cap">A whole season of work can be lost in two weeks.</div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="ic">1</div><h3>No expert in reach</h3><p>One field officer covers more than a thousand farm households.</p></div>
+        <div class="card"><div class="ic">2</div><h3>Guessing means over-spraying</h3><p>The wrong chemical costs money, harms soil and health, and does not stop the disease.</p></div>
+        <div class="card"><div class="ic">3</div><h3>Outbreaks spread silently</h3><p>Each sick field is a warning for its neighbours, but that warning never travels.</p></div>
+        <div class="card"><div class="ic">4</div><h3>The crop is invisible</h3><p>Buyers do not know where healthy supply is. Lenders have no crop record, so small farmers get no loan.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -75,10 +81,11 @@
       <div class="card step"><div class="n">04</div><h3>Neighbours are warned</h3><p>Farmers near a growing hotspot get an app or SMS alert while there is still time to act.</p></div>
     </div>
 
-    <div class="grid3" style="margin-top:22px">
-      <div class="card dark"><h3>Farmer · free</h3><p>Disease check, outbreak alerts, weather risk, next-season crop suggestion, and a crop record they own.</p></div>
+    <div class="grid4" style="margin-top:22px">
+      <div class="card dark"><h3>Farmer · free</h3><p>Disease check, outbreak alerts, weather risk, next-season crop suggestion, and a crop record they own. Optional premium later; the core stays free.</p></div>
       <div class="card"><h3>Buyer · subscription</h3><p>Where healthy supply will be and when, outbreak risk by area, and farmers ready to sell.</p></div>
       <div class="card"><h3>Lender · per farmer</h3><p>With the farmer's consent: crop health history, disease events and expected harvest, to plan a loan and its repayment.</p></div>
+      <div class="card"><h3>Dealer · subscription</h3><p>Which treatments and fertiliser farmers nearby will need in the next two weeks, so the right stock is on the shelf. Dealers never pay to appear in advice.</p></div>
     </div>
   </div>
 </section>
@@ -86,7 +93,7 @@
 <section id="tech">
   <div class="wrap">
     <div class="kicker">System architecture</div>
-    <h2>One intelligence engine, three views.</h2>
+    <h2>One intelligence engine, four views.</h2>
     <p class="sub">The value comes from combining farmer photos, location, weather and markets, not from any single screen.</p>
     <div class="arch">
       <div class="col">
@@ -109,6 +116,7 @@
         <div class="box"><b>Farmer app (PWA)</b><span>Bangla, works offline, SMS alerts</span></div>
         <div class="box"><b>Buyer dashboard</b><span>supply map and forecast</span></div>
         <div class="box"><b>Lender dashboard</b><span>consented crop records</span></div>
+        <div class="box"><b>Dealer dashboard</b><span>area demand forecast</span></div>
         <div class="box"><b>Agronomist panel</b><span>check unsure photos</span></div>
       </div>
     </div>
@@ -146,15 +154,19 @@
     <div class="road" style="margin-top:20px">
       <div class="card"><h3>Dec 11-20</h3><p>Working product: rice disease model, radar, alerts, buyer and lender dashboards.</p></div>
       <div class="card"><h3>Pilot · Aman / Boro season</h3><p>One district with local agriculture officers, one rice mill buyer and one NGO lender.</p></div>
-      <div class="card"><h3>Year 1</h3><p>More crops (potato, vegetables, wheat), 10 districts, more buyers paying for supply data.</p></div>
-      <div class="card"><h3>Year 2+</h3><p>Nationwide radar, insurance partners, data contracts with government and NGOs.</p></div>
+      <div class="card"><h3>Year 1</h3><p>More crops (potato, vegetables, wheat), 10 districts, buyers and input dealers paying for area data.</p></div>
+      <div class="card"><h3>Year 2+</h3><p>Godam and cold-storage stock tracking for price prediction, optional farmer premium, insurance partners, government and NGO contracts.</p></div>
+    </div>
+    <div class="band">
+      <h3>Every photo protects more than one field.</h3>
+      <a class="btn light" href="farmer.html">Try the farmer app</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    AgRadar · Aethermind 2026 · Category 2.1 Agritech · Static Round 1 mockup, no backend or AI code yet. Map shapes and numbers are sample data, not real reports.
+    AgRadar · Aethermind 2026 · Category 2.1 Agritech · Static Round 1 mockup, no backend or AI code yet. Map shapes and numbers are sample data, not real reports. Photos: Wikimedia Commons, credits in the README.
   </div>
 </footer>
 

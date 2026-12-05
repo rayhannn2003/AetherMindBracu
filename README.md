@@ -16,7 +16,7 @@ Pages:
 
 - `index.html`: overview (problem, how it works, architecture, SDG, plan)
 - `farmer.html`: farmer app in Bangla (home alerts, photo scan, outbreak radar, next-season plan)
-- `dashboard.html`: buyer view (supply forecast and map) and lender view (consented crop records)
+- `dashboard.html`: buyer view (supply forecast and map), lender view (consented crop records) and input dealer view (area demand forecast)
 
 Run it: open `index.html` in a browser. No build step.
 
@@ -36,7 +36,20 @@ As required by rulebook section 7.2:
 
 - **Claude Code (Anthropic)**: AI assistant used to help write the HTML, CSS and JavaScript of this mockup and to draft the pitch text.
 - **Google Fonts**: Sora and Hind Siliguri, loaded from fonts.googleapis.com.
-- No outside APIs are called by the mockup. Map tiles, leaf pictures and charts are drawn with plain SVG in `script.js`.
+- No outside APIs are called by the mockup. The map and charts are drawn with plain SVG in `script.js`.
+
+Photos (all real photographs from Wikimedia Commons, none AI-generated; each keeps its own licence):
+
+| File | Original | Author | Licence |
+|---|---|---|---|
+| `img/hero.jpg` | A Farmer walking in paddy field.jpg | Samdani.srabon | CC BY-SA 4.0 |
+| `img/harvest.jpg` | Paddy Harvest 01.jpg | Zaheed Sarwer Khan | CC BY 4.0 |
+| `img/road.jpg` | Farmers life in Bangladesh.jpg | Shameem Reza | CC BY-SA 4.0 |
+| `img/leaf_blast.jpg` | Rice blast Magnaporthe grisea.jpg | see file page | Public domain |
+| `img/leaf_blight.jpg` | Bacterial blight of rice.jpeg | Donald Groth, Louisiana State University | CC BY 3.0 US |
+| `img/leaf_brown.jpg` | Cochliobolus miyabeanus.jpg | Donald Groth, Louisiana State University | CC BY 3.0 US |
+
+The photos were resized and cropped. The MIT licence below covers our code, not these photos.
 
 ## License
 

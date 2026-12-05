@@ -90,29 +90,9 @@ function drawMap(svgId, mode) {
   svg.innerHTML = html;
 }
 
-// leaf pictures for the scan screen
-function leafSvg(kind) {
-  var s = '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">';
-  s += '<path d="M20 185 C 70 120, 120 60, 185 12 C 150 70, 100 135, 32 190 Z" fill="#4caf50"/>';
-  s += '<path d="M24 186 C 80 128, 130 66, 183 14" stroke="#2e7d32" stroke-width="2" fill="none"/>';
-  if (kind == "blast") {
-    var spots = [[60, 140], [95, 105], [125, 72], [80, 125], [140, 55]];
-    for (var i = 0; i < spots.length; i++) {
-      var x = spots[i][0], y = spots[i][1];
-      s += '<ellipse cx="' + x + '" cy="' + y + '" rx="13" ry="5" transform="rotate(-45 ' + x + ' ' + y + ')" fill="#d8d2bf" stroke="#7b4a24" stroke-width="2.5"/>';
-    }
-  } else if (kind == "blight") {
-    s += '<path d="M185 12 C 165 40, 150 62, 130 82 C 140 66, 150 50, 168 22 Z" fill="#e8d27a"/>';
-    s += '<path d="M185 12 C 158 44, 132 72, 112 96 C 118 84, 128 70, 140 56 C 150 44, 168 26, 185 12 Z" fill="#f0e3a0" opacity="0.8"/>';
-    s += '<path d="M150 50 C 160 40, 170 30, 178 20" stroke="#c9a640" stroke-width="3" fill="none"/>';
-  } else if (kind == "brown") {
-    var dots = [[50, 150], [70, 132], [92, 112], [110, 96], [128, 78], [64, 150], [100, 120], [142, 62], [84, 128]];
-    for (var j = 0; j < dots.length; j++) {
-      s += '<ellipse cx="' + dots[j][0] + '" cy="' + dots[j][1] + '" rx="4.5" ry="3.5" fill="#8a4b20" stroke="#c98a3c" stroke-width="1.5"/>';
-    }
-  }
-  s += "</svg>";
-  return s;
+// real leaf photos for the scan screen (credits in README)
+function leafImg(kind) {
+  return '<img src="img/leaf_' + kind + '.jpg" alt="rice leaf sample">';
 }
 
 var diseases = {
@@ -155,7 +135,7 @@ function pickLeaf(kind) {
   for (var i = 0; i < btns.length; i++) {
     btns[i].classList.toggle("on", btns[i].getAttribute("data-k") == kind);
   }
-  document.getElementById("camImg").innerHTML = leafSvg(kind);
+  document.getElementById("camImg").innerHTML = leafImg(kind);
   document.getElementById("result").classList.remove("on");
 }
 
@@ -426,7 +406,7 @@ window.addEventListener("load", function () {
   if (document.getElementById("camImg")) {
     var btns = document.querySelectorAll(".leafs button");
     for (var i = 0; i < btns.length; i++) {
-      btns[i].querySelector(".lf").innerHTML = leafSvg(btns[i].getAttribute("data-k"));
+      btns[i].querySelector(".lf").innerHTML = leafImg(btns[i].getAttribute("data-k"));
     }
     pickLeaf("blast");
   }
@@ -437,5 +417,6 @@ window.addEventListener("load", function () {
     showFarmer(1);
     selectRegion("mit");
     if (location.hash == "#lender") showPanel("lender");
+    if (location.hash == "#dealer") showPanel("dealer");
   }
 });

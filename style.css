@@ -67,10 +67,25 @@ a { color: inherit; }
 
 /* landing */
 section { padding: 70px 0; border-bottom: 1px solid var(--line); }
-.hero { padding: 64px 0 56px; }
+.hero {
+  padding: 70px 0 62px; color: #fff;
+  background: linear-gradient(90deg, rgba(9, 38, 27, 0.93) 0%, rgba(9, 38, 27, 0.8) 45%, rgba(9, 38, 27, 0.35) 100%), url("img/hero.jpg") center / cover;
+}
+.hero .sample { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.hero .card { background: rgba(255, 255, 255, 0.96); color: var(--ink); }
+.credit { font-size: 12px; color: var(--ink2); margin-top: 6px; }
+.photo { border-radius: 14px; overflow: hidden; position: relative; min-height: 300px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+.photo .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; color: #fff; font-size: 17px; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); }
+.split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 18px; }
+.band {
+  border-radius: 16px; padding: 46px 40px; color: #fff; margin-top: 22px;
+  background: linear-gradient(90deg, rgba(9, 38, 27, 0.9), rgba(9, 38, 27, 0.45)), url("img/road.jpg") center 60% / cover;
+}
+.band h3 { font-size: 26px; margin-bottom: 14px; }
 .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
-.hero p.lead { font-size: 20px; color: var(--ink2); max-width: 560px; }
-.hero .bn { font-size: 22px; color: var(--leaf); font-weight: 600; margin-bottom: 8px; }
+.hero p.lead { font-size: 20px; color: #dcebe2; max-width: 560px; }
+.hero .bn { font-size: 22px; color: #9fe0b8; font-weight: 600; margin-bottom: 8px; }
 .hero .cta { display: flex; gap: 12px; margin: 24px 0 14px; flex-wrap: wrap; }
 
 .kicker { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--leaf); font-weight: 700; margin-bottom: 8px; }
@@ -121,7 +136,7 @@ footer { padding: 30px 0 50px; color: var(--ink2); font-size: 14px; }
 
 /* phone */
 .phone {
-  width: 340px; height: 690px; margin: 0 auto; background: #0d1512; border-radius: 42px;
+  width: 340px; height: 690px; max-height: calc(100vh - 100px); min-height: 560px; margin: 0 auto; background: #0d1512; border-radius: 42px;
   padding: 12px; box-shadow: 0 30px 60px rgba(16, 35, 27, 0.25);
 }
 .screen {
@@ -158,13 +173,13 @@ footer { padding: 30px 0 50px; color: var(--ink2); font-size: 14px; }
   font-family: inherit; font-size: 11px; color: var(--ink2);
 }
 .leafs button.on { border-color: var(--leaf); }
-.leafs svg { width: 100%; height: 70px; display: block; }
+.leafs img { width: 100%; height: 62px; display: block; object-fit: cover; border-radius: 7px; margin-bottom: 3px; }
 
 .camera {
   height: 210px; border-radius: 16px; background: #1d2a24; position: relative; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
 }
-.camera svg { width: 82%; height: 82%; }
+.camera img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .camera .scanline {
   position: absolute; left: 0; right: 0; height: 3px; background: #6ee7a0;
   box-shadow: 0 0 12px #6ee7a0; top: 0; display: none;
@@ -212,7 +227,7 @@ footer { padding: 30px 0 50px; color: var(--ink2); font-size: 14px; }
 .toast.on { transform: translateY(0); }
 
 /* farmer page layout */
-.demo { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; padding: 40px 0 60px; }
+.demo { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; padding: 22px 0 40px; }
 .guide li { margin-bottom: 12px; }
 .guide { padding-left: 20px; font-size: 17px; }
 .guide li b { color: var(--forest); }
@@ -262,6 +277,6 @@ tbody tr.pick:hover, tbody tr.pick.on { background: #f1f8f3; }
 
 @media (max-width: 900px) {
   h1 { font-size: 38px; }
-  .hero .wrap, .grid3, .grid4, .grid2, .arch, .sdg, .road, .demo, .two, .kpis { grid-template-columns: 1fr; }
+  .hero .wrap, .split, .grid3, .grid4, .grid2, .arch, .sdg, .road, .demo, .two, .kpis { grid-template-columns: 1fr; }
   .top nav { display: none; }
 }

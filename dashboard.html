@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgRadar · Buyer and lender dashboard</title>
+<title>AgRadar · Buyer, lender and dealer dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -26,6 +26,7 @@
   <div class="dtabs">
     <button class="on" data-p="buyer" onclick="showPanel('buyer')">Buyer view</button>
     <button data-p="lender" onclick="showPanel('lender')">Lender view</button>
+    <button data-p="dealer" onclick="showPanel('dealer')">Dealer view</button>
   </div>
 
   <div class="panel on" id="p-buyer">
@@ -90,6 +91,37 @@
         <div class="timeline" id="fEvents"></div>
         <div style="background:#f1f8f3;border-radius:10px;padding:10px 14px;font-size:15px"><b>Suggested repayment:</b> <span id="fPlan"></span></div>
       </div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-dealer">
+    <div class="filters">
+      <select><option>Rangpur district (pilot)</option></select>
+      <select><option>Next 14 days</option><option>Next season</option></select>
+      <span style="color:#4a5a52;font-size:14px">Example: an input dealer in Rangpur Sadar</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Farmers within 15 km</div><div class="num">1,240</div><div class="note">using AgRadar</div></div>
+      <div class="kpi"><div class="lab">Active outbreaks</div><div class="num" style="color:#d9482f">▲ 2</div><div class="note">rice blast, Kaunia and Pirgachha</div></div>
+      <div class="kpi"><div class="lab">Farmers likely to need treatment</div><div class="num">~670</div><div class="note">next 14 days</div></div>
+      <div class="kpi"><div class="lab">Told no spray is needed</div><div class="num">~410</div><div class="note">brown spot, bacterial blight</div></div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <h3>What to stock, by area <small>next 14 days</small></h3>
+      <table>
+        <thead><tr><th>Upazila</th><th>Expected need</th><th class="r">Farmers</th><th>Why</th><th>Stock advice</th></tr></thead>
+        <tbody>
+          <tr><td><b>Kaunia</b></td><td>Approved blast fungicide</td><td class="r">310</td><td>Outbreak + 5 humid days</td><td><span class="tag bad">▲ Stock up</span></td></tr>
+          <tr><td><b>Pirgachha</b></td><td>Approved blast fungicide</td><td class="r">240</td><td>Outbreak spreading west</td><td><span class="tag bad">▲ Stock up</span></td></tr>
+          <tr><td><b>Rangpur Sadar</b></td><td>Approved blast fungicide</td><td class="r">120</td><td>Watch zone, near hotspot</td><td><span class="tag warn">● Keep some</span></td></tr>
+          <tr><td><b>Gangachara</b></td><td>Potash fertiliser</td><td class="r">180</td><td>Bacterial blight: no spray, potash advised</td><td><span class="tag warn">● Keep some</span></td></tr>
+          <tr><td><b>Mithapukur</b></td><td>Potato seed (next season)</td><td class="r">400</td><td>Top crop in next-season plans</td><td><span class="tag">✓ Pre-order</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card dark">
+      <h3>Advice stays neutral</h3>
+      <p>Treatment advice comes from the disease model and agronomists, never from dealers. Dealers cannot pay to appear in advice or to change it. They pay for the area forecast and a verified listing, so farmers can find a dealer who has the right product near them.</p>
     </div>
   </div>
 </div>
