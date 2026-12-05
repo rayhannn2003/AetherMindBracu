@@ -36,7 +36,7 @@ As required by rulebook section 7.2:
 
 - **Claude Code (Anthropic)**: AI assistant used to help write the HTML, CSS and JavaScript of this mockup and to draft the pitch text.
 - **Google Fonts**: Sora and Hind Siliguri, loaded from fonts.googleapis.com.
-- **Microsoft neural voice (bn-BD, Pradeep) through the open-source `edge-tts` tool**: AI-generated Bangla narration of the Round 1 pitch video. The video carries an "AI-generated voice" credit.
+- **ElevenLabs**: AI-generated Bangla narration of the Round 1 pitch video. The video carries an "AI-generated voice" credit.
 - **Playwright and FFmpeg** (open source): used to render and assemble the pitch video from our own mockup screens.
 - No outside APIs are called by the mockup. The map and charts are drawn with plain SVG in `script.js`.
 
