@@ -1,4 +1,4 @@
-# AgRadar (ফসল রাডার)
+# AgRadar
 
 Aethermind 2026 · Category 2.1 Agriculture / Agritech · SDG target 2.4 (secondary 2.3)
 
